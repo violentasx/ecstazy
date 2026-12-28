@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECSTAZY — 6×5 Scatter Pays Slot</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-sun"></div>
+    <div class="bg-glow bg-glow-left"></div>
+    <div class="bg-glow bg-glow-right"></div>
+    <div class="bg-palms"></div>
+  </div>
+
+  <div class="app-shell" id="appShell">
+    <!-- Top HUD -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-badge">6×5</div>
+        <div>
+          <h1 class="brand-title">ECSTAZY</h1>
+          <p class="brand-sub">SCATTER PAYS • DAUGIKLIAI IKI x16,384 • MAX 40,000x</p>
+        </div>
+      </div>
+
+      <div class="status-pills" id="statusPills">
+        <div class="pill pill-mode" id="modePill">BAZINIS ŽAIDIMAS</div>
+        <div class="pill pill-spins hidden" id="freeSpinsPill">
+          SUKIMAI: <strong id="freeSpinsLeft">0</strong>
+        </div>
+        <div class="upgrade-chips" id="activeUpgradesBar"></div>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="btnTopUp" type="button" title="Papildyti demo balansą (+10,000€)">
+          <span>+€</span>
+        </button>
+        <button class="icon-btn" id="btnPaytable" type="button" title="Išmokų lentelė ir taisyklės">
+          <span>i</span>
+        </button>
+        <button class="icon-btn" id="btnMute" type="button" title="Įjungti / išjungti garsą" aria-pressed="false">
+          <span id="muteIcon">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Center Play Area -->
+    <main class="play-area">
+      <!-- Left Side Nolimit Quick Triggers -->
+      <aside class="side-panel">
+        <button class="feature-btn feature-buy" id="btnOpenBonusBuy" type="button">
+          <span class="feature-icon">⚡</span>
+          <span class="feature-label">BONUS<br/>BUY</span>
+          <span class="feature-sub">80x – 2,800x</span>
+        </button>
+
+        <button class="feature-btn feature-booster" id="btnOpenBoosters" type="button">
+          <span class="feature-icon">🔥</span>
+          <span class="feature-label">BOOSTER</span>
+          <span class="feature-sub" id="activeBoosterTag">IŠJUNGTA</span>
+        </button>
+
+        <div class="mini-info-card">
+          <div class="mini-info-row">
+            <span>Laimėjimas</span>
+            <strong>8+ vienodų</strong>
+          </div>
+          <div class="mini-info-row">
+            <span>Max Daugiklis</span>
+            <strong class="gold">x16,384</strong>
+          </div>
+          <div class="mini-info-row">
+            <span>Max Win</span>
+            <strong class="pink">40,000x</strong>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 6x5 Slot Stage -->
+      <section class="stage-wrapper">
+        <div class="win-ticker" id="winTicker" aria-live="polite">
+          Surink 8+ vienodų bikini simbolių bet kur lentoje • Spausk SPACE arba SPIN
+        </div>
+
+        <div class="reel-frame" id="reelFrame">
+          <div class="reel-grid" id="reelGrid" role="grid" aria-label="6x5 lošimo automato tinklelis"></div>
+          <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
+
+          <!-- Celebratory Overlay (Big Win / Bonus Intro / Summary / Max Win) -->
+          <div class="stage-overlay hidden" id="stageOverlay">
+            <div class="overlay-card" id="overlayCard">
+              <div class="overlay-kicker" id="overlayKicker">BIG WIN!</div>
+              <h2 class="overlay-title" id="overlayTitle">€0.00</h2>
+              <p class="overlay-desc" id="overlayDesc"></p>
+              <div class="overlay-upgrades" id="overlayUpgrades"></div>
+              <button class="btn-primary overlay-btn hidden" id="overlayActionBtn" type="button">TĘSTI</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Control Dock -->
+    <footer class="control-dock">
+      <div class="metric-group">
+        <div class="metric-box">
+          <span class="metric-label">BALANSAS (DEMO)</span>
+          <span class="metric-val" id="balanceVal">€10,000.00</span>
+        </div>
+
+        <div class="metric-box bet-box">
+          <span class="metric-label">STATYMAS <em id="effectiveCostNote"></em></span>
+          <div class="bet-controls">
+            <button class="step-btn" id="btnBetDown" type="button" aria-label="Mažinti statymą">−</button>
+            <span class="metric-val" id="betVal">€2.00</span>
+            <button class="step-btn" id="btnBetUp" type="button" aria-label="Didinti statymą">+</button>
+          </div>
+        </div>
+
+        <div class="metric-box win-box">
+          <span class="metric-label">LAIMĖJIMAS</span>
+          <span class="metric-val win-highlight" id="winVal">€0.00</span>
+        </div>
+      </div>
+
+      <div class="spin-group">
+        <button class="extra-spin-btn hidden" id="btnExtraSpin" type="button">
+          <span class="es-top">EXTRA SPIN</span>
+          <span class="es-cost" id="extraSpinCostVal">€0.00</span>
+          <span class="es-sub">Išsaugo daugiklius!</span>
+        </button>
+
+        <button class="toggle-btn" id="btnTurbo" type="button" aria-pressed="false" title="Turbo greitis">
+          <span>⚡ TURBO</span>
+        </button>
+
+        <button class="spin-btn" id="btnSpin" type="button" aria-label="Sukti būgnus">
+          <span class="spin-ring"></span>
+          <span class="spin-text" id="spinBtnText">SPIN</span>
+        </button>
+
+        <button class="toggle-btn" id="btnAuto" type="button" aria-pressed="false" title="Automatinis sukimas">
+          <span>⟳ AUTO</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Bonus Buy Dialog -->
+  <dialog class="modal-dialog" id="dlgBonusBuy" closedby="any">
+    <div class="modal-header">
+      <div>
+        <h2>⚡ BONUS BUY</h2>
+        <p>Tiesioginis patekimas į Free Spins ir Juicer režimus (virtualūs demo kreditai)</p>
+      </div>
+      <button class="modal-close" type="button" data-close-dialog="dlgBonusBuy" aria-label="Uždaryti">✕</button>
+    </div>
+    <div class="modal-grid" id="bonusBuyGrid"></div>
+  </dialog>
+
+  <!-- Nolimit Boosters Dialog -->
+  <dialog class="modal-dialog" id="dlgBoosters" closedby="any">
+    <div class="modal-header">
+      <div>
+        <h2>🔥 BOOSTERS</h2>
+        <p>Pasirink bazinio sukimo sustiprinimą (galioja kiekvienam sukimui, kol išjungsi)</p>
+      </div>
+      <button class="modal-close" type="button" data-close-dialog="dlgBoosters" aria-label="Uždaryti">✕</button>
+    </div>
+    <div class="modal-grid" id="boostersGrid"></div>
+  </dialog>
+
+  <!-- Paytable & Rules Dialog -->
+  <dialog class="modal-dialog modal-wide" id="dlgPaytable" closedby="any">
+    <div class="modal-header">
+      <div>
+        <h2>📖 IŠMOKŲ LENTELĖ IR TAISYKLĖS</h2>
+        <p>ECSTAZY • 6×5 Scatter Pays • Pozicijų daugikliai iki x16,384 • Max Win 40,000x</p>
+      </div>
+      <button class="modal-close" type="button" data-close-dialog="dlgPaytable" aria-label="Uždaryti">✕</button>
+    </div>
+    <div class="paytable-body" id="paytableBody"></div>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/symbols.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
